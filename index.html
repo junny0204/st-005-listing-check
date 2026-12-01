@@ -62,6 +62,8 @@ img{max-width:100%;display:block}
 
 h1.title{font-size:23px;line-height:1.35;font-weight:400;color:var(--ink);margin-bottom:8px}
 .byline{font-size:13.5px;color:var(--amz);margin-bottom:10px}
+.hl{font-size:14px;line-height:1.5;color:var(--ink);margin:4px 0 6px}
+.hlK{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
 .price{font-size:26px;color:var(--amzPrice);font-weight:400;margin:12px 0 4px}
 .abt{font-size:15px;font-weight:700;color:var(--ink);margin:18px 0 8px}
 ul.bul{list-style:disc;padding-left:20px}
@@ -134,14 +136,14 @@ table.cmp thead th.hit{background:var(--gold);color:var(--ink)}
   <div class="brand">Sintron <span>ST-005</span> Listing - Amazon上傳前檢查表</div>
   <div class="tabs">
     <button class="tab on" data-v="a">10-30R</button>
-    <button class="tab" data-v="b">14-30R</button>
-    <button class="tab" data-v="c">14-30R Ethernet</button>
+    <button class="tab" data-v="b">14-30R Standard</button>
+    <button class="tab" data-v="c">14-30R Reverse</button>
+    <button class="tab" data-v="d">14-30R Ethernet</button>
   </div>
   <div class="jump">
     <a href="#gal">主圖</a><a href="#g1">A+格1</a><a href="#g2">A+格2</a><a href="#g3">A+格3</a>
     <a href="#g4">A+格4</a><a href="#g5">A+格5</a><a href="#g6">A+格6</a><a href="#g7">A+格7</a>
   </div>
-  <div class="asin">ASIN <b id="asin">B0D9XV6X5B</b></div>
 </div></div>
 
 <div class="wrap">
@@ -161,7 +163,7 @@ table.cmp thead th.hit{background:var(--gold);color:var(--ink)}
   <div>
     <h1 class="title" id="title"></h1>
     <div class="byline">Visit the Sintron Store</div>
-    <div class="price" id="price"></div>
+    <div class="hl"><span class="hlK">Item Highlights</span><span id="hl"></span></div>
     <div class="abt">About this item</div>
     <ul class="bul" id="bullets"></ul>
   </div>
@@ -208,9 +210,7 @@ table.cmp thead th.hit{background:var(--gold);color:var(--ink)}
   <div class="secH"><span class="secN">A+格7</span><span class="secT">Comparison Table</span></div>
   <div class="tblWrap">
   <table class="cmp">
-    <thead><tr>
-      <th></th><th>ST-002</th><th>ST-003</th><th>ST-004</th><th class="hit">ST-005</th><th>ST-004-F</th>
-    </tr></thead>
+    <thead><tr><th></th><th>ST-002</th><th>ST-003</th><th>ST-004</th><th class="hit">ST-005</th><th>ST-004-F</th></tr></thead>
     <tbody>
       <tr><td>Operating Voltage</td><td>110V~120V</td><td>220V/240V</td><td>110V~120V</td><td class="hit">220V/240V</td><td>110V~120V</td></tr>
       <tr><td>Current Rating</td><td>Max 16 Amp</td><td>Max 30 Amp</td><td>Max 16 Amp</td><td class="hit">Max 30 Amp</td><td>Max 16 Amp</td></tr>
@@ -223,7 +223,7 @@ table.cmp thead th.hit{background:var(--gold);color:var(--ink)}
       <tr><td>Payment Gateway Support</td><td>None</td><td>None</td><td>PayPal, Stripe, Square &amp; more</td><td class="hit">PayPal, Stripe, Square &amp; more</td><td>PayPal, Stripe, Square &amp; more</td></tr>
       <tr><td>Customizable LCD Text</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="hit yes">✔</td><td class="yes">✔</td></tr>
       <tr><td>OTA Firmware Update</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="hit yes">✔</td><td class="yes">✔</td></tr>
-      <tr><td>USPTO Design Patent</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="hit yes">✔</td><td class="yes">✔</td></tr>
+      <tr><td>Design Patent Application</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="hit yes">✔</td><td class="yes">✔</td></tr>
     </tbody>
   </table>
   </div>
@@ -232,32 +232,27 @@ table.cmp thead th.hit{background:var(--gold);color:var(--ink)}
 </div>
 
 <script>
-/* ============ 三個版本的資料 ============ */
+/* ============ 四個版本的資料 ============ */
+const V = {
+ a:{ dir:"10-30R", title:"Sintron ST-005 Coin & Mobile Pay Timer Box, 240V Dryer, 3-Prong NEMA 10-30P",
+     hl:"For 220V–240V electric dryers up to 30A. Coins plus scan-to-pay mobile payment. 3-prong NEMA 10-30P cord attached." },
+ b:{ dir:"14-30R", title:"Sintron ST-005 Coin & Mobile Pay Timer Box, 240V Dryer, 4-Prong NEMA 14-30P",
+     hl:"For 220V–240V electric dryers up to 30A. Coins plus scan-to-pay mobile payment. 4-prong NEMA 14-30P Standard cord attached." },
+ c:{ dir:"14-30R-Reverse", title:"Sintron ST-005 Coin & Mobile Pay Timer Box, 240V Dryer, 4-Prong Reverse",
+     hl:"For 220V–240V electric dryers up to 30A. Coins plus scan-to-pay mobile payment. 4-prong NEMA 14-30P Reverse cord attached." },
+ d:{ dir:"14-30R-Ethernet", title:"Sintron ST-005 Coin & Mobile Pay Timer Box, 240V Dryer, 4-Prong Ethernet",
+     hl:"For 220V–240V electric dryers up to 30A. Coins plus scan-to-pay mobile payment. Ethernet version, 4-prong NEMA 14-30P cord." }
+};
+
+/* About this item：四個版本相同 */
 const BUL = [
- "🔐【SUPERIOR PERFORMANCE】The Sintron ST-005 introduces a new design tailored for US/Canada electronic devices, supporting up to 30A, including appliances like washers. Enhanced with an LCD display and mobile payment functionality for added convenience.",
+ "🔐【SUPERIOR PERFORMANCE】The Sintron ST-005 introduces a new design tailored for US/Canada 220V–240V electric dryers, supporting up to 30A. Enhanced with an LCD display and mobile payment functionality for added convenience.",
  "🔐【MOBILE PAYMENTS】The ST-005 Timer Control Power Box is the only product on the market that supports mobile payments, including Apple Pay, Google Pay, PayPal, Venmo, Cash App, and credit cards (not limited to these options). As mobile phones are now ubiquitous, the convenience of mobile payments will likely increase the likelihood of transactions and boost your income.",
  "🔐【CUSTOMIZABLE LCD DISPLAY】You have the flexibility to personalize the on-screen text on your device. Set information like your store name or contact number, ensuring that your customers can easily reach you and stay connected.",
  "🔐【OTA UPDATES】The ST-005 features Over-The-Air (OTA) firmware updates, allowing you to easily access the latest firmware when necessary. If you require additional functionalities, don't hesitate to reach out to us for customization. Please note that extra fees may apply for these personalized enhancements.",
- "🔐【MULTI-APPLICATION】The ST-005 Timer Control Power Box can be used in a variety of public settings, such as gaming machines, massage chairs, washing machines, shoe polishers, chargers, and PCs.",
- "🔐【QUALIFIED PRODUCT】We have applied for a patent for this product. All cables used meet safety regulations to protect your safety!",
- "🔐【SERVICE GUARANTEE】Your satisfaction is our priority. If you encounter any issues, please contact us first, and we will provide you with the best service and resolve the problem as soon as possible. Thank you very much."
+ "🔐【BUILT FOR LAUNDRY】Engineered specifically for US and Canadian dryers, the ST-005 Timer Control Power Box provides reliable runtime and payment management for self-service laundry facilities.",
+ "🔐【QUALIFIED PRODUCT】We have applied for a patent for this product. All cables used meet safety regulations to protect your safety!"
 ];
-
-/* 格2 第一條 NOTICE 每個版本不一樣 */
-const NOTICE1 = {
- a: "This listing is the 3-prong version — NEMA 10-30P. Look at the plug on your dryer's cord and count the prongs before you order. The ST-005 also comes as a 4-prong NEMA 14-30P.",
- b: "This listing is the 4-prong version — NEMA 14-30P. Look at the plug on your dryer's cord and count the prongs before you order. The ST-005 also comes as a 3-prong NEMA 10-30P.",
- c: "This listing is the Ethernet version, 4-prong NEMA 14-30P. An RJ45 network port sits on the board inside, so you can connect it with a network cable. The other two ST-005 versions do not have this port."
-};
-
-const V = {
- a:{ name:"10-30R · 3 腳", asin:"B0D9XV6X5B", dir:"10-30R", price:"$270.99",
-     title:"Sintron ST-005 220V LCD Coin & Mobile Payment for Apple Pay Paypal Operated Timer Control Power Box with NEMA 10-30R 3 Prong for Vending Machine, Massage Chairs, Shoe Polishers, Washing Machines,Dryer" },
- b:{ name:"14-30R · 4 腳", asin:"B0D9XVVLTK", dir:"14-30R", price:"$270.99",
-     title:"Sintron ST-005 220V LCD Coin & Mobile Payment for Apple Pay Paypal Operated Timer Control Power Box with NEMA 14-30R 4 Prong for Vending Machine, Massage Chairs, Shoe Polishers, Washing Machines,Dryer" },
- c:{ name:"14-30R Ethernet", asin:"B0F99Q1QMY", dir:"14-30R-Ethernet", price:"$269.99",
-     title:"Sintron ST-005 220V Ethernet Edition LCD Coin & Mobile Payment for Apple Pay Paypal Operated Timer Control Power Box with NEMA 14-30R 4 Prong for Vending Machine, Shoe Polishers, Washing Machines" }
-};
 
 const GAL = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg"];
 const AP1 = ["g1-1.jpg","g1-2.jpg","g1-3.jpg","g1-4.jpg"];
@@ -266,17 +261,17 @@ const AP4 = ["g4-1.jpg","g4-2.jpg"];
 const AP5 = ["g5.jpg"];
 
 /* ============ 格2 Premium Text ============ */
-/* 形狀對齊 ST-004-F 線上版：5 條、無小標、約 1,450 字 */
 const P2 = {
  lead: "NOTICE: Before you purchase — Mobile payment is optional. To use it you need internet access where the box is installed and a PayPal Business, Stripe or Square account.",
  plug: {
-  a: "Check the plug on your dryer's cord and count the prongs before you order. This listing is the 3-prong version, NEMA 10-30P; the ST-005 also comes as a 4-prong NEMA 14-30P.",
-  b: "Check the plug on your dryer's cord and count the prongs before you order. This listing is the 4-prong version, NEMA 14-30P; the ST-005 also comes as a 3-prong NEMA 10-30P.",
-  c: "This listing is the Ethernet version, 4-prong NEMA 14-30P, with an RJ45 network port on the board inside. The other two ST-005 versions do not have this port."
+  a: "Check the plug on your dryer's cord and count the prongs before you order. This listing is the 3-prong version, NEMA 10-30P; the ST-005 also comes as a 4-prong NEMA 14-30P, in Standard or Reverse.",
+  b: "Check the plug on your dryer's cord and count the prongs before you order. This listing is the 4-prong Standard version, NEMA 14-30P; the ST-005 also comes as a 4-prong Reverse and a 3-prong NEMA 10-30P.",
+  c: "Check the plug on your dryer's cord and count the prongs before you order. This listing is the 4-prong Reverse version, NEMA 14-30P; the ST-005 also comes as a 4-prong Standard and a 3-prong NEMA 10-30P.",
+  d: "This listing is the Ethernet version, 4-prong Standard NEMA 14-30P, with an RJ45 network port on the board inside. The other ST-005 versions do not have this port."
  },
- volt: "The ST-005 is built for 220V\u2013240V circuits rated up to 30A. For household 110V\u2013120V outlets up to 16A, please use the ST-004 or ST-004-F instead. Gas dryers run from a standard 110V outlet, so they take the ST-004 series, not this box.",
- about: "The Sintron ST-005 is a timer box that controls how long a machine is allowed to run. You set the time, the price and the text shown on the LCD; the user pays before the machine will start. It takes up to 8 coin types through the Sintron ST-001 acceptor and keeps a counter of the payments it has taken. Alongside coins it supports mobile payment \u2014 customers scan the QR code on the screen with a phone camera and pay in the browser, with no app to install on their side. Supported methods include, but are not limited to, credit/debit cards, Apple Pay, Google Pay, PayPal, Venmo and Cash App. The ST-005 suits electric dryers, washers, charging stations, kiosks, arcade games, kiddie rides and RV parks.",
- real: "Please make sure you are getting the GENUINE Sintron ST-005. There are no-brand copies on the market that do not meet the same safety requirements and are rated well below 30A. An easy check: ask whether theirs uses solid-state relays."
+ volt: "The ST-005 is built for 220V–240V circuits rated up to 30A. For household 110V–120V outlets up to 16A, please use the ST-004 or ST-004-F instead. Gas dryers run from a standard 110V outlet, so they take the ST-004 or ST-004-F, not the ST-003 or ST-005.",
+ about: "The Sintron ST-005 is a timer box that controls how long a machine is allowed to run. You set the time, the price and the text shown on the LCD; the user pays before the machine will start. It takes up to 8 coin types through the Sintron ST-001 acceptor and keeps a counter of the payments it has taken. Alongside coins it supports mobile payment — customers scan the QR code on the screen with a phone camera and pay in the browser, with no app to install on their side. Supported methods include, but are not limited to, credit/debit cards, Apple Pay, Google Pay, PayPal, Venmo and Cash App. The ST-005 is built for electric dryers in self-service laundry facilities across the US and Canada.",
+ real: "Please make sure you are getting the GENUINE Sintron ST-005. There are untested copies flooding the market that fail basic safety standards. Don't risk electrical fires, ruined equipment, or your family's safety just to save a few bucks."
 };
 function text2(v){
  const items = [P2.lead, P2.plug[v], P2.volt, P2.about, P2.real];
@@ -290,15 +285,15 @@ const QA_BASE = [
  ["Are there any subscription plans or monthly fees for using mobile payments?",
   "Sintron does not charge any subscription or monthly fee. Your payment gateway sets its own transaction fees, so check the current rates with PayPal, Stripe or Square."],
  ["Which version do I need — 3-prong or 4-prong?",
-  "Look at the plug on your dryer's power cord and count the prongs. Three prongs is NEMA 10-30P, four prongs is NEMA 14-30P. Order the ST-005 version that matches the plug you have."],
+  "Look at the plug on your dryer's power cord and count the prongs. Three prongs is NEMA 10-30P; four prongs is NEMA 14-30P, which comes in Standard or Reverse. Order the ST-005 version that matches the plug you have."],
  ["Do I need an electrician for the installation, or can I do it on my own?",
-  "No rewiring is involved — the box goes between the wall outlet and the dryer, so most owners set it up themselves. Step-by-step instructions and video tutorials are provided."],
+  "No rewiring is involved — the box goes between the wall outlet and the dryer, so most owners set it up themselves. Keep the box off the dryer, in a well-ventilated spot away from heat. Step-by-step instructions and video tutorials are provided."],
  ["Can the Sintron ST-005 record transaction history?",
   "Yes. The box keeps a counter of the payments it has taken, and with email reports switched on it sends 24-hour totals with coins and mobile payments listed separately. Email reports need the box connected to the internet."]
 ];
-/* Premium Q&A 上限 5 題，所以 Ethernet 版是「替換」不是「新增」：拿掉安裝那題 */
+/* Ethernet 版第 4 題不同 */
 const QA_ETH = ["What does the Ethernet version add?",
- "An RJ45 network port on the board inside. Connect a network cable and the box is online — that is what mobile payment and the daily email report use. Coin payment works either way."];
+  "An RJ45 network port on the board inside. Connect a network cable and the box is online — that is what mobile payment and the daily email report use. Coin payment works either way."];
 
 /* ============ 繪製 ============ */
 let cur = "a";
@@ -361,10 +356,10 @@ function render(v){
  cur = v;
  const d = V[v];
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
- $("#asin").textContent = d.asin;
  $("#title").textContent = d.title;
- $("#price").textContent = d.price;
- $("#bullets").innerHTML = BUL.map(b=>`<li>${b}</li>`).join("");
+ $("#hl").textContent = d.hl;
+ const ul = $("#bullets"); ul.innerHTML = "";
+ BUL.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
 
  /* 主圖組 */
  $("#thumbs").innerHTML = GAL.map((f,i)=>
@@ -380,7 +375,7 @@ function render(v){
  $("#ap5").innerHTML = `<div class="apItem"><img src="${d.dir}/aplus/${AP5[0]}" alt="A+格5"></div>`;
 
  const qa = QA_BASE.slice();
- if(v==="c") qa[3] = QA_ETH;
+ if(v === "d") qa[3] = QA_ETH;
  $("#ap6").innerHTML = qa.map((q,i)=>
    `<div class="qa"><div class="qaQ">Q${i+1}｜${q[0]}</div><div class="qaA">${q[1]}</div></div>`).join("");
 
